@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="共有旅行アプリの準備、起動、利用者を分けた動作確認、演習。">
+<title>総合演習　共有できる旅行アプリを動かす | Web開発入門</title>
+<link rel="stylesheet" href="assets/handbook.css">
+<script defer src="assets/search-index.js"></script>
+<script defer src="assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="index.html#all-lessons">目次</a>
+      <a href="#page-top">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout guide"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="index.html">全体の目次</a>
+<a href="getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="javascript/index.html">この部の目次</a>
+<a href="javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="typescript/index.html">この部の目次</a>
+<a href="typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="http/index.html">この部の目次</a>
+<a href="http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="react/index.html">この部の目次</a>
+<a href="react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="nextjs/index.html">この部の目次</a>
+<a href="nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="sql/index.html">この部の目次</a>
+<a href="sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="backend/index.html">この部の目次</a>
+<a href="backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="authentication/index.html">この部の目次</a>
+<a href="authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="authorization/index.html">この部の目次</a>
+<a href="authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="#page-top" aria-current="page">総合演習</a>
+<a href="source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="index.html">目次</a><span aria-hidden="true">/</span><span aria-current="page">総合演習　共有できる旅行アプリを動かす</span></nav><h1>総合演習　共有できる旅行アプリを動かす</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#get-project">A プロジェクトを用意する</a></li>
+<li><a href="#run-project">B PostgreSQLを起動してテーブルを作る</a></li>
+<li><a href="#verify-project">C 登録・作成・共有・再取得を確かめる</a></li>
+<li><a href="#extend-project">D 自分で変更して確かめる</a></li></ul></details><article class="article"><p>登録とログイン、旅行の作成・一覧・名前変更・削除、閲覧者と編集者への共有を、同じアプリで確かめます。公開用のダミーデータや持ち物リストは各章の独立した練習で、完成アプリでは旅行タイトルと共有権限を中心に扱います。</p>
+<h2 id="get-project">A　プロジェクトを用意する</h2>
+<p>
+<a class="button" href="assets/web-handbook-trip-lab.zip" download>実習プロジェクト（ZIP）</a>
+</p>
+<ol type="1">
+<li>HTML教材をブラウザで開き、上のZIPをダウンロードします。展開すると
+<code>web-handbook-trip-lab</code>
+フォルダーができます。ZIPには依存バージョンを記録した
+<code>package-lock.json</code> も入っています。</li>
+<li>ターミナルで展開した場所に移動し、下のコマンドを実行します。<code>npm ci</code>
+が依存パッケージを取得します。</li>
+<li>章の例だけ試す場合は、続けて <code>npm run dev</code>
+を実行します。旅行アプリ本体のDBを使う操作には次節の準備が必要です。</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> web-handbook-trip-lab</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">-v</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> <span class="at">-v</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run typecheck</span></code></pre></div>
+<p>ZIPの代わりに手で組み立てる場合は、<a href="source-code.html">全ファイル</a>のコードを同じフォルダー構成で保存し、<code>npm install</code>
+を実行します。各章で新しく作るファイルのパスは、このフォルダーを起点に読みます。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>作業したい場所</th>
+<th>主なファイル</th>
+<th>何を追えるか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>入口と画面</td>
+<td><code>app/page.tsx</code>、<code>app/trip-planner.tsx</code></td>
+<td>Reactの状態、フォーム、Fetch</td>
+</tr>
+<tr class="even">
+<td>HTTPの入口</td>
+<td><code>app/api/**/route.ts</code></td>
+<td>メソッド、URL、レスポンス</td>
+</tr>
+<tr class="odd">
+<td>型と検証</td>
+<td><code>lib/contracts.ts</code>、<code>lib/http.ts</code></td>
+<td>外部入力の検査、ステータス、エラー</td>
+</tr>
+<tr class="even">
+<td>DB</td>
+<td><code>lib/db.ts</code>、<code>db/schema.sql</code>、<code>lib/trips.ts</code></td>
+<td>接続、テーブル、パラメータ化、権限付きCRUD</td>
+</tr>
+<tr class="odd">
+<td>ログイン</td>
+<td><code>lib/password.ts</code>、<code>lib/session.ts</code></td>
+<td>ハッシュ、Cookie、セッション表</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="run-project">B　PostgreSQLを起動してテーブルを作る</h2>
+<p><strong>Dockerを使う場合</strong>　Dockerを起動し、教材のフォルダーで次を実行します。Composeは
+PostgreSQL 17 を起動し、自分のPCの <code>127.0.0.1:54329</code>
+だけで接続を待ち受けます。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">-d</span> postgres</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose exec postgres pg_isready <span class="at">-h</span> 127.0.0.1 <span class="at">-U</span> handbook <span class="at">-d</span> handbook</span></code></pre></div>
+<p><code>accepting connections</code>
+と出るまで2行目を再実行します。次に <code>.env.example</code>
+をコピーして <code>.env.local</code> を作ります。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env.local</span></code></pre></div>
+<p>PowerShellでは <code>Copy-Item .env.example .env.local</code>
+を使います。教材用のDB名、ポート、練習用ユーザーとパスワードは
+<code>.env.example</code> に入っています。</p>
+<p><strong>既存のPostgreSQLを使う場合</strong>　教材用の空のDBを用意し、接続先・ポート・DB名・利用者を
+<code>.env.local</code> の <code>DATABASE_URL</code>
+に設定します。その利用者には教材用DBにテーブルを作り、読み書きできる権限が必要です。接続URLの形式は
+<code>postgresql://user:password@host:port/database</code>
+です。ユーザー名やパスワードに <code>@</code>
+などURLで意味のある記号があれば、その部分をパーセントエンコードします。<code>APP_ORIGIN</code>
+はアプリを開くURLに揃えます。</p>
+<p>どちらの場合も、プロジェクトのルートで次を実行します。開発サーバーをすでに起動しているときは、環境変数を反映するため先に
+<code>Ctrl+C</code> で終了し、起動し直します。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run db:setup</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run dev</span></code></pre></div>
+<p>「テーブルの準備が完了しました」と表示されたら、ブラウザで
+<code>http://localhost:3000</code>
+を開きます。ターミナルの表示が別ポートなら、先にポートを空けるか、実際に使うオリジンへ
+<code>APP_ORIGIN</code>
+を変更して再起動します。アプリ終了後にDockerのDBだけ止めるには
+<code>docker compose stop postgres</code> を使います。次回
+<code>docker compose up -d postgres</code>
+を実行すると、ボリュームに残った学習データを使えます。</p>
+<h2 id="verify-project">C　登録・作成・共有・再取得を確かめる</h2>
+<p>ブラウザの通常ウィンドウとプライベートウィンドウを使い、Cookieを分けます。例のメールは教材内のログイン名で、メール送信は行いません。パスワードには実習専用の15文字以上の文字列を使います。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>手順</th>
+<th>操作</th>
+<th>期待する結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>通常ウィンドウで <code>owner@example.test</code>
+を登録し、ログインする</td>
+<td>Networkで登録は <code>201</code>、ログインは <code>200</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>所有者が「京都旅行」を作る</td>
+<td>一覧に「所有者」と表示。画面を更新しても残る</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>プライベートウィンドウで <code>guest@example.test</code>
+を登録し、ログインする</td>
+<td>この時点で「京都旅行」は一覧にない</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>所有者が <code>guest@example.test</code> を閲覧者として共有する</td>
+<td>相手の画面を更新すると旅行が出る。名前変更フォームは表示されない</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>所有者が同じメールを編集者に変更する</td>
+<td>相手の画面を更新すると名前変更ができる</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>編集者が「京都・奈良旅行」に変更する</td>
+<td>所有者の画面を更新すると同じ名前が表示される</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>所有者が共有先を解除する</td>
+<td>相手の画面を更新すると一覧から消える</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>所有者が旅行を削除し、ログアウトする</td>
+<td>削除は <code>204</code>。<code>/api/auth/me</code> は
+<code>401</code></td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>リクエストを一つ追う</strong>　手順6でNetworkからPATCHを選びます。Payloadの
+<code>title</code> を確認し、<code>app/api/trips/[id]/route.ts</code> の
+<code>PATCH</code>、<code>lib/trips.ts</code> の
+<code>editTrip</code>、SQLの
+<code>RETURNING</code>、Responseの順にコードと見比べます。これで最初の<a href="getting-started.html#big-picture">全体像</a>を一つの操作として説明できます。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>困ったとき</th>
+<th>最初に見るところ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>npm ci</code> が失敗</td>
+<td>Node.jsの版、現在のフォルダー、<code>package.json</code>
+とロックファイルの有無</td>
+</tr>
+<tr class="even">
+<td>DBへ接続できない</td>
+<td><code>pg_isready</code>、<code>.env.local</code>
+のホスト・ポート・利用者</td>
+</tr>
+<tr class="odd">
+<td>画面そのものが開かない</td>
+<td>開発サーバーが動いているか、表示されたポート</td>
+</tr>
+<tr class="even">
+<td>変更操作だけ <code>403</code> になる</td>
+<td><code>APP_ORIGIN</code> とブラウザのURL、その旅行での役割</td>
+</tr>
+<tr class="odd">
+<td>一覧に旅行が出ない</td>
+<td>ログイン中のメール、所有または共有の設定、再読み込み</td>
+</tr>
+<tr class="even">
+<td><code>500</code> が返る</td>
+<td>Next.jsのターミナルと <code>npm run db:setup</code> の実行結果</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="extend-project">D　自分で変更して確かめる</h2>
+<p><strong>演習1　表示を検索できるようにする。</strong>　一覧の上に検索欄を追加し、入力した文字を含む旅行だけを表示してください。空欄なら一覧全体を表示します。</p>
+<details>
+<summary>
+解答の考え方
+</summary>
+<p><code>TripPlanner</code> のstateに <code>query</code>
+を加え、入力欄に <code>value={query}</code> と <code>onChange</code>
+を設定します。一覧を作る直前に
+<code>const visibleTrips = trips.filter((trip) =&gt; trip.title.includes(query.trim()));</code>
+を計算します。JSXの件数・空表示・<code>map</code> に
+<code>visibleTrips</code>
+を使います。DBや認可の対象は元の旅行一覧のまま、表示条件だけを変えます。</p>
+</details>
+<p><strong>演習2　タイトルの変更ルールを一つ追加する。</strong>　先頭と末尾の空白を除いたタイトルが「未定」だけの場合は、再入力の案内を返してください。登録と編集の両方で同じ条件を使います。</p>
+<details>
+<summary>
+解答の考え方
+</summary>
+<p><code>lib/contracts.ts</code> の <code>parseTitle</code>
+内で、<code>title === "未定"</code> なら <code>null</code>
+を返します。二つのRoute
+Handlerはすでに同じ関数を使っています。<code>400</code>
+の文言が新しい条件も説明するように更新し、新規作成・編集・普通のタイトルを一つずつ試します。</p>
+</details>
+<p><strong>演習3　役割とデータの関係を説明する。</strong>　編集者を閲覧者へ戻した後、その利用者の一覧はどうなり、編集結果はどうなるかを、関係するテーブルとともに説明してください。</p>
+<details>
+<summary>
+解答の考え方
+</summary>
+<p>対象旅行の <code>trip_members</code>
+に行が残るので一覧に出ます。ロールが <code>viewer</code>
+になり編集条件に合わなくなるため、有効なタイトルを送っても
+<code>403</code>
+です。所有者が共有を解除して行を削除すると、その利用者の一覧から対象旅行が消えます。</p>
+</details>
+<p><strong>到達点</strong>　自分で旅行を作成し、通信に乗った値・DBに保存された値・再表示された値を説明できること。別の利用者で同じ旅行を開き、役割による結果の違いをHTTP応答と画面で確かめられること。</p>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="authorization/access-testing.html"><span>前へ</span>9-4　認可を複数利用者で検証する</a><a href="source-code.html"><span>次へ</span>実習アプリのコード</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#get-project">A プロジェクトを用意する</a></li>
+<li><a href="#run-project">B PostgreSQLを起動してテーブルを作る</a></li>
+<li><a href="#verify-project">C 登録・作成・共有・再取得を確かめる</a></li>
+<li><a href="#extend-project">D 自分で変更して確かめる</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

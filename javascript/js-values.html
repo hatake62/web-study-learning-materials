@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="値を変数に置き、条件に応じて処理を分け、関数で再利用する。">
+<title>1-1　値・変数・条件・関数 | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part" open><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="index.html">この部の目次</a>
+<a href="#page-top" aria-current="page">1-1 値・変数・条件・関数</a>
+<a href="js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">JavaScript</a><span aria-hidden="true">/</span><span aria-current="page">1-1　値・変数・条件・関数</span></nav><h1>1-1　値・変数・条件・関数</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#式を評価してから名前に代入する">式を評価してから、名前に代入する</a></li>
+<li><a href="#条件分岐を一行ずつ追う">条件分岐を一行ずつ追う</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　値を変数に置き、条件に応じて処理を分け、関数で再利用する。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p>値には <code>"京都"</code> のような文字列、<code>3</code>
+のような数値、<code>true</code> と <code>false</code>
+の真偽値があります。<code>undefined</code>
+はたとえばまだ値が入っていないこと、<code>null</code>
+は「値がない」と明示する用途に使えます。値を読み取るだけなら
+<code>const</code>、再代入するなら <code>let</code>
+を使います。<code>if</code>
+は条件が真のときに処理を実行します。<code>===</code>
+は型と値の両方を比較するため、<code>"3" === 3</code> は
+<code>false</code> です。</p>
+<p>関数は入力を<strong>引数</strong>で受け取り、<code>return</code>
+で呼び出し元に<strong>戻り値</strong>を返します。画面に値を出す
+<code>console.log</code> と、呼び出し元に値を渡す <code>return</code>
+は役割が異なります。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">normalizeTitle</span>(raw) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> title <span class="op">=</span> raw<span class="op">.</span><span class="fu">trim</span>()<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (title<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span>) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> title<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> title <span class="op">=</span> <span class="fu">normalizeTitle</span>(<span class="st">"  京都旅行  "</span>)<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(title)<span class="op">;</span> <span class="co">// 京都旅行</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="fu">normalizeTitle</span>(<span class="st">"   "</span>))<span class="op">;</span> <span class="co">// null</span></span></code></pre></div>
+<p>Consoleに貼り付けて確認できます。<code>trim()</code>
+は先頭と末尾の空白を取った文字列を返します。ここでは引数を文字列として扱っています。数値などを受け入れる境界は<a href="../typescript/ts-validation.html">第2部</a>で検査します。</p>
+<h2 id="式を評価してから名前に代入する">式を評価してから、名前に代入する</h2>
+<p><code>=</code>
+の右側を先に計算し、その結果を左側の名前に代入します。<code>let total = 3000</code>
+は変数の宣言と初期化、<code>total = total + 1200</code>
+は既存の変数への再代入です。数式では左右が等しいことを表す
+<code>=</code>
+も、JavaScriptの代入文では右から左へ値を移す操作になります。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> fare <span class="op">=</span> <span class="dv">1200</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> total <span class="op">=</span> <span class="dv">3000</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> total <span class="op">+</span> fare<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(total)<span class="op">;</span>            <span class="co">// 4200</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="kw">typeof</span> total)<span class="op">;</span>     <span class="co">// "number"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="kw">typeof</span> <span class="st">"4200"</span>)<span class="op">;</span>    <span class="co">// "string"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">"3000"</span> <span class="op">+</span> fare)<span class="op">;</span>    <span class="co">// "30001200"</span></span></code></pre></div>
+<p>最後の行では、左が文字列なので数値の <code>fare</code>
+も文字列に変換され、連結になります。フォームの入力は通常、文字列として読みます。数で計算するには変換が必要です。<code>Number("1200")</code>
+は数値の <code>1200</code>、<code>Number("1200円")</code> は
+<code>NaN</code>
+です。空の文字列は数値に変換すると0なので、「入力が空か」と「変換後が数値か」を別々に確認します。</p>
+<h2 id="条件分岐を一行ずつ追う">条件分岐を一行ずつ追う</h2>
+<p><code>if</code> は最初に条件式を評価します。<code>return</code>
+に到達すると、その呼び出しの関数はそこで終了します。以下の関数では、負の値を先に除外してから、0か正の値かを答えます。値を表示する役割は関数の外に置いています。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">budgetLabel</span>(yen) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (yen <span class="op">&lt;</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="st">"入力エラー"</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (yen <span class="op">===</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="st">"残りなし"</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"残り "</span> <span class="op">+</span> yen <span class="op">+</span> <span class="st">" 円"</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">const</span> value <span class="kw">of</span> [<span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">800</span>]) {</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="fu">budgetLabel</span>(value))<span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">引数</th>
+<th>最初の条件</th>
+<th>次の条件</th>
+<th>戻り値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">-1</td>
+<td>真</td>
+<td>評価しない</td>
+<td>入力エラー</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td>偽</td>
+<td>真</td>
+<td>残りなし</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">800</td>
+<td>偽</td>
+<td>偽</td>
+<td>残り 800 円</td>
+</tr>
+</tbody>
+</table>
+</div><p>この例は <code>for...of</code>
+で配列から値を一つずつ取り出します。関数内で付けた名前はその関数内で使えます。たとえば
+<code>yen</code> は引数として受け取った値の名前で、外の
+<code>value</code> と名前を揃える必要はありません。</p>
+<p class="exercise"><strong>確認問題</strong>　<code>budgetLabel(800)</code>
+を呼ぶだけの行と、<code>console.log(budgetLabel(800))</code>
+を実行する行では、ファイル実行時に出力がどう違いますか。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>どちらも関数は文字列を返します。ファイルの実行では、その文字列を渡された
+<code>console.log</code>
+がある後者だけが表示します。開発者ツールが最後の評価結果を表示する機能は、プログラムからの出力とは別です。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　<code>normalizeTitle("  京都  旅行  ")</code>
+の結果を予測してください。</p>
+<details>
+<summary>
+解答
+</summary>
+<p><code>"京都  旅行"</code>。先頭と末尾の空白が取り除かれ、文字列の途中の空白は残ります。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="../getting-started.html"><span>前へ</span>はじめに　学習の進め方</a><a href="js-data.html"><span>次へ</span>1-2　配列・オブジェクト・データの変換</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#式を評価してから名前に代入する">式を評価してから、名前に代入する</a></li>
+<li><a href="#条件分岐を一行ずつ追う">条件分岐を一行ずつ追う</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

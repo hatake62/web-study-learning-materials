@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JSONの送信、HTTPエラー、通信の失敗、本文のない成功を区別する。">
+<title>3-3　fetchで送信し、応答を分けて扱う | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part" open><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="index.html">この部の目次</a>
+<a href="http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="#page-top" aria-current="page">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">HTTPとFetch</a><span aria-hidden="true">/</span><span aria-current="page">3-3　fetchで送信し、応答を分けて扱う</span></nav><h1>3-3　fetchで送信し、応答を分けて扱う</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#壊れ方を変えて試す">壊れ方を変えて試す</a></li>
+<li><a href="#読み込みを中止する">読み込みを中止する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　JSONの送信、HTTPエラー、通信の失敗、本文のない成功を区別する。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p><code>fetch</code> はPromiseを返します。レスポンスが届けば
+<code>404</code> や <code>500</code>
+でもPromiseは通常成功し、<code>Response</code>
+が手に入ります。<code>response.ok</code>
+はステータスが200番台かを確認します。回線エラーなどでは
+<code>fetch</code>
+自体が失敗します。さらにJSONの解析も独立して失敗し得ます。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">sendJson</span>(url<span class="op">,</span> method<span class="op">,</span> data) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> response <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(url<span class="op">,</span> {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    method<span class="op">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">headers</span><span class="op">:</span> { <span class="st">"Content-Type"</span><span class="op">:</span> <span class="st">"application/json"</span> }<span class="op">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">body</span><span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(data)<span class="op">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>response<span class="op">.</span><span class="at">ok</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">"HTTP "</span> <span class="op">+</span> response<span class="op">.</span><span class="at">status</span>)<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (response<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="dv">204</span>) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> response<span class="op">.</span><span class="fu">json</span>()<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>起動済みの旅行アプリのページから呼ぶときは、<code>await sendJson("/api/trips", "POST", { title: "京都旅行" })</code>
+のように使います。ログインなしなら
+<code>401</code>、ログインして入力が有効なら <code>201</code>
+と新しい旅行のJSONです。空の本文に <code>response.json()</code>
+を呼ぶと解析できないため、<code>204</code> は先に分岐します。</p>
+<h2 id="壊れ方を変えて試す">壊れ方を変えて試す</h2>
+<p>次の例はサーバーを立てずに、本物と同じ <code>Response</code>
+の性質を比較するための実習です。ブラウザのConsole、または
+<code>response-demo.mjs</code> に保存してNode.jsで試せます。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> examples <span class="op">=</span> [</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  Response<span class="op">.</span><span class="fu">json</span>({ <span class="dt">title</span><span class="op">:</span> <span class="st">"京都旅行"</span> }<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="dv">200</span> })<span class="op">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  Response<span class="op">.</span><span class="fu">json</span>({ <span class="dt">error</span><span class="op">:</span> <span class="st">"旅行が見つからない"</span> }<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="dv">404</span> })<span class="op">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="fu">Response</span>(<span class="kw">null</span><span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="dv">204</span> })<span class="op">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>]<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">const</span> response <span class="kw">of</span> examples) {</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(response<span class="op">.</span><span class="at">status</span><span class="op">,</span> response<span class="op">.</span><span class="at">ok</span>)<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (response<span class="op">.</span><span class="at">ok</span> <span class="op">&amp;&amp;</span> response<span class="op">.</span><span class="at">status</span> <span class="op">!==</span> <span class="dv">204</span>) {</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="cf">await</span> response<span class="op">.</span><span class="fu">json</span>())<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>出力は <code>200 true</code>
+と旅行データ、<code>404 false</code>、<code>204 true</code>
+の順です。本文がJSONであることは <code>Content-Type</code>
+やAPIの契約で確かめます。サーバーからHTMLのエラーページが届く構成なら、<code>response.json()</code>
+で起きる失敗も対応が必要です。また、レスポンス本文はストリームなので、通常は同じ
+<code>Response</code> に対してJSON読み込みを二回行いません。</p>
+<h2 id="読み込みを中止する">読み込みを中止する</h2>
+<p>画面から離れたときなどに、取得結果を待たなくてよくなることがあります。<code>AbortController</code>
+から取り出した <code>signal</code> を渡し、<code>abort()</code>
+を呼ぶと、読み込み待ちを中断できます。これはクライアント側の中断です。サーバーが受け付けた登録や更新を取り消す仕組みは、別途API側で設計します。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> controller <span class="op">=</span> <span class="kw">new</span> <span class="fu">AbortController</span>()<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> url <span class="op">=</span> <span class="st">"/api/learn/trips"</span><span class="op">;</span> <span class="co">// 第5部の練習用APIを用意したページで実行</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pendingRequest <span class="op">=</span> <span class="fu">fetch</span>(url<span class="op">,</span> { <span class="dt">signal</span><span class="op">:</span> controller<span class="op">.</span><span class="at">signal</span> })<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>controller<span class="op">.</span><span class="fu">abort</span>()<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> {</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">await</span> pendingRequest<span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>} <span class="cf">catch</span> (error) {</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(error<span class="op">.</span><span class="at">name</span>)<span class="op">;</span> <span class="co">// AbortError</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p class="exercise"><strong>確認問題</strong>　キャンセルと、サーバーが <code>400</code>
+を返したときは、どちらも <code>response.ok</code> で判定できますか。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>取消しの例では <code>fetch</code>
+のPromiseが失敗し、<code>Response</code> を受け取る前に
+<code>catch</code> へ進みます。<code>400</code>
+はサーバーから届いたレスポンスなので、<code>response.ok</code>
+が偽であることを確認できます。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　<code>fetch</code>
+が応答を受け取った直後に、サーバーが <code>500</code>
+を返したかどうかをどの値で確かめますか。</p>
+<details>
+<summary>
+解答
+</summary>
+<p><code>response.status</code> を見ます。<code>response.ok</code>
+で成功かを先に判定し、<code>status</code>
+で具体的な理由に分けられます。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="http-status.html"><span>前へ</span>3-2　HTTPメソッドとステータス</a><a href="http-debug.html"><span>次へ</span>3-4　Networkで調べる・同一オリジンとCORS</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#壊れ方を変えて試す">壊れ方を変えて試す</a></li>
+<li><a href="#読み込みを中止する">読み込みを中止する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

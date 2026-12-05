@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="旅行をオブジェクトで表し、一覧から抽出・変換・検索する。">
+<title>1-2　配列・オブジェクト・データの変換 | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part" open><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="index.html">この部の目次</a>
+<a href="js-values.html">1-1 値・変数・条件・関数</a>
+<a href="#page-top" aria-current="page">1-2 配列・オブジェクト・データの変換</a>
+<a href="js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">JavaScript</a><span aria-hidden="true">/</span><span aria-current="page">1-2　配列・オブジェクト・データの変換</span></nav><h1>1-2　配列・オブジェクト・データの変換</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#繰り返しで書いてからmapやfilterに読み替える">繰り返しで書いてから、mapやfilterに読み替える</a></li>
+<li><a href="#配列のコピーと中に入ったオブジェクトのコピー">配列のコピーと、中に入ったオブジェクトのコピー</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　旅行をオブジェクトで表し、一覧から抽出・変換・検索する。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p><strong>オブジェクト</strong>は名前付きの値をまとめます。<code>plan.title</code>
+は <code>plan</code> の <code>title</code>
+プロパティです。<strong>配列</strong>は値を順番に並べ、<code>plans[0]</code>
+で先頭の要素を取得できます。<code>filter</code>
+は条件に合う要素を選び、<code>map</code>
+は各要素を新しい値に変換し、<code>find</code>
+は最初に一致した要素を返します。<code>(plan) =&gt; plan.title</code>
+のような<strong>アロー関数</strong>を渡すと、各要素に対してその式が評価されます。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> plans <span class="op">=</span> [</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">id</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">day</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">"駅に集合"</span> }<span class="op">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">id</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">day</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">"博物館へ行く"</span> }<span class="op">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">id</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">day</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">"宿にチェックイン"</span> }<span class="op">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>]<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> firstDay <span class="op">=</span> plans<span class="op">.</span><span class="fu">filter</span>((plan) <span class="kw">=&gt;</span> plan<span class="op">.</span><span class="at">day</span> <span class="op">===</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(firstDay<span class="op">.</span><span class="fu">map</span>((plan) <span class="kw">=&gt;</span> plan<span class="op">.</span><span class="at">title</span>))<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">// ["駅に集合", "宿にチェックイン"]</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> selected <span class="op">=</span> plans<span class="op">.</span><span class="fu">find</span>((plan) <span class="kw">=&gt;</span> plan<span class="op">.</span><span class="at">id</span> <span class="op">===</span> <span class="dv">99</span>)<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(selected<span class="op">?.</span><span class="at">title</span> <span class="op">??</span> <span class="st">"予定なし"</span>)<span class="op">;</span> <span class="co">// 予定なし</span></span></code></pre></div>
+<p><code>?.</code> は左側が <code>null</code> または
+<code>undefined</code> のとき安全に <code>undefined</code>
+を返します。<code>??</code>
+は左側がその二つの場合に代わりの値を使います。<code>map</code> と
+<code>filter</code>
+は新しい配列を作りますが、元のオブジェクトをそのまま入れると参照は共有されます。項目を編集するときは
+<code>{ ...plan, title: "新しい予定" }</code>
+のように新しいオブジェクトを作れます。<code>...</code>
+はこの例ではプロパティの浅いコピーです。</p>
+<h2 id="繰り返しで書いてからmapやfilterに読み替える">繰り返しで書いてから、mapやfilterに読み替える</h2>
+<p><code>for...of</code>
+の1周で配列から要素を一つ受け取ります。<code>titles.push(...)</code>
+は同じ配列の最後に値を追加します。以下の二つの処理は、集めたいデータを「日付で選ぶ」「タイトルに変換する」の二段階に分けると同じです。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> rows <span class="op">=</span> [</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">day</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">"集合"</span> }<span class="op">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">day</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">"見学"</span> }<span class="op">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  { <span class="dt">day</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">"チェックイン"</span> }<span class="op">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>]<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> titles <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">const</span> row <span class="kw">of</span> rows) {</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (row<span class="op">.</span><span class="at">day</span> <span class="op">===</span> <span class="dv">1</span>) titles<span class="op">.</span><span class="fu">push</span>(row<span class="op">.</span><span class="at">title</span>)<span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> transformed <span class="op">=</span> rows<span class="op">.</span><span class="fu">filter</span>((row) <span class="kw">=&gt;</span> row<span class="op">.</span><span class="at">day</span> <span class="op">===</span> <span class="dv">1</span>)<span class="op">.</span><span class="fu">map</span>((row) <span class="kw">=&gt;</span> row<span class="op">.</span><span class="at">title</span>)<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(titles)<span class="op">;</span>        <span class="co">// ["集合", "チェックイン"]</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(transformed)<span class="op">;</span>   <span class="co">// ["集合", "チェックイン"]</span></span></code></pre></div>
+<p>途中の結果を見たいときは、<code>const firstDay = rows.filter(...)</code>
+と分けて出力します。<code>map</code> で波括弧付きの関数
+<code>(row) =&gt; { row.title; }</code> と書くと、明示的な
+<code>return</code> がないため要素が <code>undefined</code>
+になります。同じ式を一行で書くなら <code>(row) =&gt; row.title</code>
+です。</p>
+<h2 id="配列のコピーと中に入ったオブジェクトのコピー">配列のコピーと、中に入ったオブジェクトのコピー</h2>
+<p>配列を <code>[...original]</code>
+と書くと配列本体は別になります。ただし、各要素がオブジェクトなら、元と新しい配列の両方が同じ要素を指します。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> original <span class="op">=</span> [{ <span class="dt">id</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="st">"集合"</span><span class="op">,</span> <span class="dt">done</span><span class="op">:</span> <span class="kw">false</span> }]<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> copied <span class="op">=</span> [<span class="op">...</span>original]<span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(original <span class="op">===</span> copied)<span class="op">;</span>       <span class="co">// false</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(original[<span class="dv">0</span>] <span class="op">===</span> copied[<span class="dv">0</span>])<span class="op">;</span> <span class="co">// true</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> updated <span class="op">=</span> original<span class="op">.</span><span class="fu">map</span>((item) <span class="kw">=&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  item<span class="op">.</span><span class="at">id</span> <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> { <span class="op">...</span>item<span class="op">,</span> <span class="dt">done</span><span class="op">:</span> <span class="kw">true</span> } <span class="op">:</span> item</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(original[<span class="dv">0</span>]<span class="op">.</span><span class="at">done</span><span class="op">,</span> updated[<span class="dv">0</span>]<span class="op">.</span><span class="at">done</span>)<span class="op">;</span> <span class="co">// false true</span></span></code></pre></div>
+<p>第4部のReactでは、このように変更箇所だけ新しい値へ置き換える考え方を使います。要素にさらに入れ子のオブジェクトがあるときは、変更する経路のオブジェクトもコピーします。</p>
+<p class="exercise"><strong>確認問題</strong>　<code>filter</code>
+の結果が空のとき、<code>results.length</code> と
+<code>results.find(() =&gt; true)</code> はそれぞれ何になりますか。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p><code>0</code> と <code>undefined</code>
+です。配列を返す操作では「0件」を空配列として扱えます。1件を返す操作には「見つからない」場合を考えます。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　第2日の予定名だけを入れた配列を作ってください。</p>
+<details>
+<summary>
+解答
+</summary>
+<div class="sourceCode" id="cb4"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> titles <span class="op">=</span> plans</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>((plan) <span class="kw">=&gt;</span> plan<span class="op">.</span><span class="at">day</span> <span class="op">===</span> <span class="dv">2</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">map</span>((plan) <span class="kw">=&gt;</span> plan<span class="op">.</span><span class="at">title</span>)<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(titles)<span class="op">;</span> <span class="co">// ["博物館へ行く"]</span></span></code></pre></div>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="js-values.html"><span>前へ</span>1-1　値・変数・条件・関数</a><a href="js-dom.html"><span>次へ</span>1-3　HTML・DOM・イベント</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#繰り返しで書いてからmapやfilterに読み替える">繰り返しで書いてから、mapやfilterに読み替える</a></li>
+<li><a href="#配列のコピーと中に入ったオブジェクトのコピー">配列のコピーと、中に入ったオブジェクトのコピー</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

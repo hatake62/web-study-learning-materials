@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JavaScriptの値に形を与えます。旅行データの型を設計し、外部から来た値を検証してから使えるようにします。">
+<title>第2部　TypeScript | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout subject"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part" open><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="#page-top" aria-current="page">この部の目次</a>
+<a href="ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><span aria-current="page">TypeScript</span></nav><h1>第2部　TypeScript</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#この部の章">この部の章</a></li>
+<li><a href="#次の部につながるところ">次の部につながるところ</a></li>
+<li><a href="#参考資料">参考資料</a></li></ul></details><article class="article"><p>JavaScriptの値に形を与えます。旅行データの型を設計し、外部から来た値を検証してから使えるようにします。</p>
+<p><strong>準備</strong>　第1部で扱った変数・関数・配列。実行例には教材用プロジェクトのTypeScriptを使います。</p>
+<h2 id="この部の章">この部の章</h2>
+<ul>
+<li><a href="ts-basic.html">2-1　型注釈・推論・型エラー</a>　関数の引数・戻り値の型を読み、型エラーが起きた場所を特定する。</li>
+<li><a href="ts-models.html">2-2　オブジェクト型・ユニオン型・絞り込み</a>　旅行の形と、操作が成功した場合・失敗した場合の違いを型で表す。</li>
+<li><a href="ts-generics.html">2-3　ジェネリクスと型の再利用</a>　中身の型を保ったまま、同じ構造や処理を再利用する。</li>
+<li><a href="ts-validation.html">2-4　unknownと実行時の入力検証</a>　HTTPやフォームなどから受け取った値を、確認後にアプリの型へ変換する。</li>
+</ul>
+<h2 id="次の部につながるところ">次の部につながるところ</h2>
+<p>入力を実行時に検証する考え方を、<a href="../http/index.html">Fetchで届くデータ</a>に使います。</p>
+<h2 id="参考資料">参考資料</h2>
+<p><small>追加資料　<a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html">TypeScript
+Handbook · Narrowing</a> ／ <a href="https://www.typescriptlang.org/docs/handbook/2/generics.html">Generics</a></small></p>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="ts-basic.html"><span>次へ</span>2-1　型注釈・推論・型エラー</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#この部の章">この部の章</a></li>
+<li><a href="#次の部につながるところ">次の部につながるところ</a></li>
+<li><a href="#参考資料">参考資料</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

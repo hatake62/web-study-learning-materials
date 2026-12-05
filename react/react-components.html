@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="旅行一覧を、小さな部品の組み合わせで表示する。">
+<title>4-1　コンポーネント・JSX・props | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part" open><summary><span class="part-number">4</span>React</summary>
+<a href="index.html">この部の目次</a>
+<a href="#page-top" aria-current="page">4-1 コンポーネント・JSX・props</a>
+<a href="react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">React</a><span aria-hidden="true">/</span><span aria-current="page">4-1　コンポーネント・JSX・props</span></nav><h1>4-1　コンポーネント・JSX・props</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#jsxをhtmlとのつながりから読む">JSXをHTMLとのつながりから読む</a></li>
+<li><a href="#データを持つ親と表示を担当する子">データを持つ親と、表示を担当する子</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　旅行一覧を、小さな部品の組み合わせで表示する。</p>
+</aside>
+<p><strong>実習の置き場所</strong>　<a href="../practice.html#get-project">教材用プロジェクト</a>で
+<code>npm run dev</code> を実行します。以下の例は一つずつ
+<code>app/learn/react/page.tsx</code> に保存し、ブラウザで
+<code>http://localhost:3000/learn/react</code>
+を開きます。DBの起動は後から行います。すでにそのファイルがある場合は、章を切り替えるたびに中身を置き換えます。</p>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p><strong>コンポーネント</strong>は画面の一部を表す関数です。戻り値にHTMLに似た
+<strong>JSX</strong> を書き、<code>{}</code>
+の中でJavaScriptの式を使えます。親から子に渡す値が
+<strong>props</strong> です。コンポーネント名は大文字で始め、JSXで
+<code>&lt;TripCard ... /&gt;</code> のように使用します。</p>
+<pre class="tsx"><code>type Trip = { id: number; title: string };
+
+function TripCard({ title }: { title: string }) {
+  return &lt;li&gt;{title}&lt;/li&gt;;
+}
+
+export default function Page() {
+  const trips: Trip[] = [
+    { id: 1, title: "京都旅行" },
+    { id: 2, title: "金沢旅行" },
+  ];
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;旅行一覧&lt;/h1&gt;
+      &lt;ul&gt;
+        {trips.map((trip) =&gt; &lt;TripCard key={trip.id} title={trip.title} /&gt;)}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+<p>Reactは並びの中の部品を <code>key</code>
+で識別します。行を並べ替えても同じ旅行に対応する値として、IDを使います。<code>key</code>
+はReactが使う特別な属性で、子から読むIDが必要なら別途
+<code>id={trip.id}</code> を渡します。</p>
+<h2 id="jsxをhtmlとのつながりから読む">JSXをHTMLとのつながりから読む</h2>
+<p><code>&lt;li&gt;{title}&lt;/li&gt;</code>
+には、リスト項目という<strong>要素の種類</strong>と、<code>title</code>
+という<strong>表示に使う値</strong>があります。文字列を子として渡すと、Reactはテキストとして表示します。HTMLの属性に似た指定も、値をJavaScriptから渡すときは
+<code>{}</code>
+を使います。<code>className="card"</code>、<code>disabled={isSaving}</code>、<code>onClick={handleClick}</code>
+のように、文字列・真偽値・関数を使い分けます。</p>
+<pre class="tsx"><code>function Count({ total }: { total: number }) {
+  const label = total === 0 ? "旅行はまだありません" : total + "件の旅行";
+  return &lt;p className="count"&gt;{label}&lt;/p&gt;;
+}</code></pre>
+<p><code>&lt;Count total={2} /&gt;</code>
+のときは「2件の旅行」と表示されます。<code>total="2"</code>
+は文字列を渡すため、数値を要求する上の型と一致しません。HTML要素では
+<code>&lt;label htmlFor="title"&gt;旅行名&lt;/label&gt;</code>
+のように、対応する入力の <code>id</code> と結び付けられます。</p>
+<h2 id="データを持つ親と表示を担当する子">データを持つ親と、表示を担当する子</h2>
+<p>一覧を作る親は旅行の配列を読み、子の <code>TripCard</code>
+へ表示に必要な値を渡します。パスワードや公開しない値を含むDBの行をそのままpropsへ渡すより、<code>title</code>
+のような必要な値だけ渡す方が子の役割が明確です。子のクリックで親が状態を変える場合は、親が用意した関数もpropsで渡せます。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>変更したいこと</th>
+<th>最初に見る場所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>旅行の並び順</td>
+<td>配列を用意する親</td>
+</tr>
+<tr class="even">
+<td>すべての行の表示形式</td>
+<td><code>TripCard</code></td>
+</tr>
+<tr class="odd">
+<td>特定の旅行だけの値</td>
+<td>その行のデータ</td>
+</tr>
+<tr class="even">
+<td>行を識別する方法</td>
+<td><code>map</code> が生成する要素の <code>key</code></td>
+</tr>
+</tbody>
+</table>
+</div><p class="exercise"><strong>確認問題</strong>　先頭に旅行1件を追加したとき、以前の行が同じ旅行として認識されるには、<code>key</code>
+に配列の添字と旅行IDのどちらを使うべきですか。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>旅行IDです。先頭追加で既存の行の添字は1ずつずれます。IDなら並びが変わっても旅行と結び付いているため、入力欄などが持つ状態を正しい行と対応させられます。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　旅行を1件追加します。配列と
+<code>TripCard</code> のどちらを変更しますか。</p>
+<details>
+<summary>
+解答
+</summary>
+<p><code>trips</code>
+に既存と異なるIDを付けて1件追加します。<code>map</code>
+が要素ごとに同じ部品を作るので、<code>TripCard</code>
+の定義はそのまま使えます。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="../http/http-debug.html"><span>前へ</span>3-4　Networkで調べる・同一オリジンとCORS</a><a href="react-state.html"><span>次へ</span>4-2　state・イベント・変更後の表示</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#jsxをhtmlとのつながりから読む">JSXをHTMLとのつながりから読む</a></li>
+<li><a href="#データを持つ親と表示を担当する子">データを持つ親と、表示を担当する子</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

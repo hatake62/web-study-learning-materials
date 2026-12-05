@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="どの処理をサーバーとブラウザに置くか判断する。">
+<title>5-3　Server ComponentとClient Component | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part" open><summary><span class="part-number">5</span>Next.js</summary>
+<a href="index.html">この部の目次</a>
+<a href="next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="#page-top" aria-current="page">5-3 Server ComponentとClient Component</a>
+<a href="next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">Next.js</a><span aria-hidden="true">/</span><span aria-current="page">5-3　Server ComponentとClient Component</span></nav><h1>5-3　Server ComponentとClient Component</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#親がサーバー操作部分がクライアントという組み立て">親がサーバー、操作部分がクライアントという組み立て</a></li>
+<li><a href="#ブラウザへ渡るものを確認する">ブラウザへ渡るものを確認する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　どの処理をサーバーとブラウザに置くか判断する。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p>App Routerではページとレイアウトは既定で <strong>Server
+Component</strong>
+です。サーバーでデータを読む処理や秘密情報が必要な処理を置けます。<strong>Client
+Component</strong> は <code>"use client"</code>
+を起点に、ブラウザで必要となるstate、イベント、ブラウザAPIを使う部品です。サーバー側のページから、必要な情報だけをpropsで渡せます。</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>処理</th>
+<th>配置</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DBに接続して旅行を読む</td>
+<td>サーバー</td>
+<td>DB接続情報をサーバー内に保持する</td>
+</tr>
+<tr class="even">
+<td>クリックで持ち物を選ぶ</td>
+<td>クライアント</td>
+<td>入力や画面の状態を扱う</td>
+</tr>
+<tr class="odd">
+<td>サーバーからタイトルを子へ渡す</td>
+<td>props</td>
+<td>子には表示に必要な値を渡せる</td>
+</tr>
+<tr class="even">
+<td>旅行を保存する</td>
+<td>Route Handlerなどのサーバー処理</td>
+<td>検証・権限・DB更新をまとめて実施する</td>
+</tr>
+</tbody>
+</table>
+</div><p>サーバーコンポーネントの「サーバー」は実行環境の区別です。常にブラウザのアクセスごとに再計算するか、ビルド時などに生成された結果を使うかは、ページのデータ取得方法や設定に依存します。また、Server
+ComponentからClient
+Componentへ渡したデータはクライアントに届くので、DB接続文字列や内部用ハッシュは渡しません。</p>
+<h2 id="親がサーバー操作部分がクライアントという組み立て">親がサーバー、操作部分がクライアントという組み立て</h2>
+<p>詳細ページ全体を同じ場所で実行する必要はありません。旅行データをサーバーで取得してタイトルを表示し、持ち物チェックの部品だけをクライアントで動かせます。ここではDBを使わず、サーバーから初期値を受け取る動きだけ試します。</p>
+<pre class="tsx"><code>// app/learn/boundary/page.tsx
+import { Checklist } from "./checklist";
+
+export default function Page() {
+  const trip = { title: "京都旅行", initialPacked: false };
+  return (
+    &lt;section&gt;
+      &lt;h1&gt;{trip.title}&lt;/h1&gt;
+      &lt;Checklist initialPacked={trip.initialPacked} /&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+<pre class="tsx"><code>// app/learn/boundary/checklist.tsx
+"use client";
+
+import { useState } from "react";
+
+export function Checklist({ initialPacked }: { initialPacked: boolean }) {
+  const [packed, setPacked] = useState(initialPacked);
+  return (
+    &lt;label&gt;
+      &lt;input type="checkbox" checked={packed} onChange={() =&gt; setPacked((value) =&gt; !value)} /&gt;
+      充電器
+    &lt;/label&gt;
+  );
+}</code></pre>
+<p><code>/learn/boundary</code>
+を開くとタイトルとチェック欄が見えます。チェックの変化はクライアント側で状態を更新します。初期値はサーバーから渡るので、ページ側にDBや外部データの取得を置く形にも発展させられます。</p>
+<h2 id="ブラウザへ渡るものを確認する">ブラウザへ渡るものを確認する</h2>
+<p><code>"use client"</code>
+は、ブラウザ側へ渡せるコードの入口を示します。そこからDB用のモジュールを読み込む設計にせず、サーバー側でクエリーし、型や公開形式を決めてから必要な値を渡します。クライアントへ渡すpropsも送信されるデータであり、画面に文字として表示しない値でも秘密にはできません。</p>
+<p class="exercise"><strong>確認問題</strong>　サーバーで読んだ旅行の行に
+<code>ownerId</code>
+と内部監査メモが含まれています。タイトルだけを表示する部品へ何を渡しますか。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>タイトルだけをpropsで渡します。部品の役割に必要なデータが明確になり、内部メモや識別子が画面側へ渡りません。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　持ち物のチェックをDBにも保存します。変更の見た目と、実際の更新を行う場所をそれぞれ決めてください。</p>
+<details>
+<summary>
+解答
+</summary>
+<p>クライアントが操作を受けて画面を更新します。サーバーでは変更リクエストを受け、対象や利用者、操作権限を確認し、DBに保存して応答します。画面の先行更新を行う場合は、失敗時の復元も設計します。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="next-dynamic.html"><span>前へ</span>5-2　レイアウトと動的ルート</a><a href="next-handler.html"><span>次へ</span>5-4　Route Handler・環境変数・ビルド</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#親がサーバー操作部分がクライアントという組み立て">親がサーバー、操作部分がクライアントという組み立て</a></li>
+<li><a href="#ブラウザへ渡るものを確認する">ブラウザへ渡るものを確認する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="編集者と閲覧者を旅行単位で扱い、読み取りと変更で同じ権限関係を使う。">
+<title>9-3　旅行ごとのRBACと中間テーブル | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part" open><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="index.html">この部の目次</a>
+<a href="access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="#page-top" aria-current="page">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">認可とロール</a><span aria-hidden="true">/</span><span aria-current="page">9-3　旅行ごとのRBACと中間テーブル</span></nav><h1>9-3　旅行ごとのRBACと中間テーブル</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#多対多の関係を行で読む">多対多の関係を行で読む</a></li>
+<li><a href="#共有相手を追加変更解除する">共有相手を追加・変更・解除する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　編集者と閲覧者を旅行単位で扱い、読み取りと変更で同じ権限関係を使う。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p><strong>RBAC</strong>（Role-Based Access
+Control）は、役割に許可する操作を結び付ける方法です。旅行と利用者は多対多の関係なので、<code>trip_members</code>
+の1行を「この利用者はこの旅行の編集者／閲覧者」として使います。<code>PRIMARY KEY (trip_id, user_id)</code>
+は同じペアの重複を防ぎます。所有者は <code>trips.owner_id</code>
+から決め、共有相手の行では <code>editor</code> か <code>viewer</code>
+を保存します。</p>
+<p>編集SQLでは旅行のIDに加え、所有者か、対象旅行に <code>editor</code>
+の行が存在するかを条件にします。<code>EXISTS</code>
+は条件に合う行が一つでもあれば真を返します。条件の確認と更新を一つのSQLにすると、そのSQLが参照するデータで判定できます。並行する共有解除と編集に業務上の厳密な順序が必要なら、両方の処理で同じ旅行行をロックする設計などを検討します。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> trips <span class="kw">AS</span> t <span class="kw">SET</span> title <span class="op">=</span> $<span class="dv">3</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> t.<span class="kw">id</span> <span class="op">=</span> $<span class="dv">1</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> (t.owner_id <span class="op">=</span> $<span class="dv">2</span> <span class="kw">OR</span> <span class="kw">EXISTS</span> (</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="dv">1</span> <span class="kw">FROM</span> trip_members <span class="kw">AS</span> m</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> m.trip_id <span class="op">=</span> t.<span class="kw">id</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>      <span class="kw">AND</span> m.user_id <span class="op">=</span> $<span class="dv">2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>      <span class="kw">AND</span> m.<span class="kw">role</span> <span class="op">=</span> <span class="st">'editor'</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">RETURNING</span> t.<span class="kw">id</span>, t.title;</span></code></pre></div>
+<p>一覧のSQLは、所有者か中間テーブルに行がある人に対象を限定します。変更に成功する条件と表示の条件をそれぞれ決めることで、閲覧者には旅行を見せつつ編集権限を制限できます。</p>
+<h2 id="多対多の関係を行で読む">多対多の関係を行で読む</h2>
+<p>旅行7の所有者を利用者12とし、旅行8の所有者も利用者12とします。共有の中間テーブルは次の状態だとします。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">trip_id</th>
+<th style="text-align: right;">user_id</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">24</td>
+<td>editor</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">31</td>
+<td>viewer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">24</td>
+<td>viewer</td>
+</tr>
+</tbody>
+</table>
+</div><p>利用者24は旅行7に対して編集者、旅行8に対して閲覧者です。利用者31には旅行7の行があり、旅行8の行はありません。所有者12は
+<code>trips.owner_id</code>
+で判定するため、この表に所有者を重ねて登録する必要はありません。</p>
+<h2 id="共有相手を追加変更解除する">共有相手を追加・変更・解除する</h2>
+<p>追加では旅行と利用者のペアの行を作ります。同じ組に対するロール変更では対応する行を更新します。完成アプリは
+<code>ON CONFLICT (trip_id, user_id) DO UPDATE</code>
+を使い、同じ組の登録が繰り返されても行を追加し続けないようにしています。この動作を使う前提は、その組を一意にする主キーです。</p>
+<p>共有解除ではその行を削除します。次の一覧取得は所有者か、共有相手の行があるかを再度DBで調べるため、画面を読み直すと変更した権限が反映されます。複数人が同時に役割を変える機能へ広げる場合は、どちらの変更を優先するかという仕様も必要です。</p>
+<p class="exercise"><strong>確認問題</strong>　表の状態で、利用者24に対する旅行7の共有を解除すると、旅行8の閲覧権限はどうなりますか。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>旅行7と利用者24のペアだけを消すので、旅行8の閲覧者の行は残ります。共有解除では利用者IDと旅行IDの両方を指定します。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　閲覧者を編集者に変更するとき、どのテーブルのどの値を変更しますか。</p>
+<details>
+<summary>
+解答
+</summary>
+<p><code>trip_members</code> の該当ペアの <code>role</code> を
+<code>editor</code>
+に変えます。共有相手の役割の変更と、旅行の所有権は別の操作です。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="access-ownership.html"><span>前へ</span>9-2　所有者によるアクセス制御</a><a href="access-testing.html"><span>次へ</span>9-4　認可を複数利用者で検証する</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#多対多の関係を行で読む">多対多の関係を行で読む</a></li>
+<li><a href="#共有相手を追加変更解除する">共有相手を追加・変更・解除する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

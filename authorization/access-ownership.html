@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="操作対象のIDとログインした利用者IDを一緒に条件にする。">
+<title>9-2　所有者によるアクセス制御 | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part" open><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="index.html">この部の目次</a>
+<a href="access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="#page-top" aria-current="page">9-2 所有者によるアクセス制御</a>
+<a href="access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">認可とロール</a><span aria-hidden="true">/</span><span aria-current="page">9-2　所有者によるアクセス制御</span></nav><h1>9-2　所有者によるアクセス制御</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#所有者idを作るときと読むときに揃える">所有者IDを、作るときと読むときに揃える</a></li>
+<li><a href="#先に確認し操作の条件でも確認する">先に確認し、操作の条件でも確認する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　操作対象のIDとログインした利用者IDを一緒に条件にする。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p>所有者だけが旅行を削除できるときは、条件を
+<code>id = 旅行ID AND owner_id = ログインした利用者ID</code>
+とします。対象の旅行IDはリクエストから受け取り、利用者IDは認証で決まった値を使います。更新・削除のSQLに制約を含めると、権限条件に合う行だけに変更を加えられます。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> trips</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> $<span class="dv">1</span> <span class="kw">AND</span> owner_id <span class="op">=</span> $<span class="dv">2</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">RETURNING</span> <span class="kw">id</span>;</span></code></pre></div>
+<p>返った行が1件なら削除成功です。0件の場合は、アプリの閲覧条件を調べ、非参加者または存在しない旅行なら
+<code>404</code>、閲覧できる人なら <code>403</code>
+を返す設計ができます。削除成功時は <code>204</code> です。アプリの実例は
+<code>lib/trips.ts</code> の <code>deleteTrip</code> にあります。</p>
+<h2 id="所有者idを作るときと読むときに揃える">所有者IDを、作るときと読むときに揃える</h2>
+<p>作成時は <code>trips.owner_id</code>
+にサーバーで認証した利用者IDを入れます。所有者だけが参照する段階なら、一覧では
+<code>WHERE owner_id = $1</code>、詳細では
+<code>WHERE id = $1 AND owner_id = $2</code>
+を使います。URLの値や画面の入力は対象IDの指定に使い、誰が操作をしているかは認証結果を使います。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">id</span>, title</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> trips</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> $<span class="dv">1</span> <span class="kw">AND</span> owner_id <span class="op">=</span> $<span class="dv">2</span>;</span></code></pre></div>
+<p>たとえば、旅行42の所有者が利用者7なら、<code>[42, 7]</code>
+では一致し、<code>[42, 9]</code>
+では一致しません。利用者7の別の旅行が存在しても、指定した旅行のIDと一致する場合だけ返ります。</p>
+<h2 id="先に確認し操作の条件でも確認する">先に確認し、操作の条件でも確認する</h2>
+<p>更新前に個別に権限を確認すると、エラー理由を説明しやすくなります。さらに
+<code>UPDATE</code> や <code>DELETE</code> の <code>WHERE</code>
+に権限条件を含めると、実際の変更でどの行に操作できるかをDBへ伝えられます。<code>RETURNING</code>
+が空なら、変更が行われなかったことを確認できます。説明用のSELECTだけが成功したからといって、変更結果も成功とは限りません。</p>
+<p class="exercise"><strong>確認問題</strong>　旅行の所有者として受け入れるIDの出所を、URL、JSON本文、セッションの中から選び、理由を説明してください。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>操作する本人のIDはセッションから出します。URLは旅行を指定し、本文は変更する値を持ちます。誰として操作できるかはサーバーで認証された結果によって決まります。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　<code>WHERE id = $1</code>
+だけで削除した場合、どの条件が抜けていますか。</p>
+<details>
+<summary>
+解答
+</summary>
+<p>操作する利用者が対象旅行の所有者であるという条件です。<code>owner_id = $2</code>
+にサーバー側で確認した利用者IDを入れて、両方の条件を満たすときに削除します。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="access-policy.html"><span>前へ</span>9-1　対象・操作・利用者から権限を決める</a><a href="access-rbac.html"><span>次へ</span>9-3　旅行ごとのRBACと中間テーブル</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#所有者idを作るときと読むときに揃える">所有者IDを、作るときと読むときに揃える</a></li>
+<li><a href="#先に確認し操作の条件でも確認する">先に確認し、操作の条件でも確認する</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

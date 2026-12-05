@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="旅行の形と、操作が成功した場合・失敗した場合の違いを型で表す。">
+<title>2-2　オブジェクト型・ユニオン型・絞り込み | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part" open><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="index.html">この部の目次</a>
+<a href="ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="#page-top" aria-current="page">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part"><summary><span class="part-number">5</span>Next.js</summary>
+<a href="../nextjs/index.html">この部の目次</a>
+<a href="../nextjs/next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="../nextjs/next-dynamic.html">5-2 レイアウトと動的ルート</a>
+<a href="../nextjs/next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="../nextjs/next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">TypeScript</a><span aria-hidden="true">/</span><span aria-current="page">2-2　オブジェクト型・ユニオン型・絞り込み</span></nav><h1>2-2　オブジェクト型・ユニオン型・絞り込み</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#省略null読み取りの形を決める">省略・null・読み取りの形を決める</a></li>
+<li><a href="#判別できる状態を選ぶ">判別できる状態を選ぶ</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　旅行の形と、操作が成功した場合・失敗した場合の違いを型で表す。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p><code>type</code> で型に名前を付け、<code>?</code>
+で省略できるプロパティを表します。<code>|</code>
+は<strong>ユニオン型</strong>で、「どれか一つ」の意味です。成功と失敗を表す場合は、<code>ok: true</code>
+または <code>ok: false</code>
+のように見分ける印を共通に持たせます。条件分岐で確かめると、その中では型が<strong>絞り込まれ</strong>ます。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Role <span class="op">=</span> <span class="st">"owner"</span> <span class="op">|</span> <span class="st">"editor"</span> <span class="op">|</span> <span class="st">"viewer"</span><span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Trip <span class="op">=</span> { id<span class="op">:</span> <span class="dt">number</span><span class="op">;</span> title<span class="op">:</span> <span class="dt">string</span><span class="op">;</span> role<span class="op">:</span> Role<span class="op">;</span> note<span class="op">?:</span> <span class="dt">string</span> }<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> LoadResult <span class="op">=</span> { ok<span class="op">:</span> <span class="kw">true</span><span class="op">;</span> trip<span class="op">:</span> Trip } <span class="op">|</span> { ok<span class="op">:</span> <span class="kw">false</span><span class="op">;</span> message<span class="op">:</span> <span class="dt">string</span> }<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">label</span>(result<span class="op">:</span> LoadResult)<span class="op">:</span> <span class="dt">string</span> {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (result<span class="op">.</span><span class="at">ok</span>) <span class="cf">return</span> result<span class="op">.</span><span class="at">trip</span><span class="op">.</span><span class="at">title</span><span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> result<span class="op">.</span><span class="at">message</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="fu">label</span>({ ok<span class="op">:</span> <span class="kw">false</span><span class="op">,</span> message<span class="op">:</span> <span class="st">"旅行が見つかりません"</span> }))<span class="op">;</span></span></code></pre></div>
+<p><code>ok</code> を調べる前に <code>result.trip</code>
+を読むと失敗側の型に存在しないため、型エラーになります。省略可能な値は
+<code>trip.note ?? "メモなし"</code>
+のように扱うと、表示用の値を作れます。</p>
+<h2 id="省略null読み取りの形を決める">省略・null・読み取りの形を決める</h2>
+<p>旅行のメモがない状態をどう表すかは、通信や保存の仕様にも影響します。<code>note?: string</code>
+は値を省略できる形です。<code>note: string | null</code>
+はキーは必須で、明示的に「メモなし」を表せます。更新APIなら「キーがなければメモを変更しない」「<code>null</code>
+が送られたらメモを削除する」と決めることもできます。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> NotePatch <span class="op">=</span> { note<span class="op">?:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">null</span> }<span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">applyNote</span>(current<span class="op">:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">null</span><span class="op">,</span> patch<span class="op">:</span> NotePatch)<span class="op">:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">null</span> {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (patch<span class="op">.</span><span class="at">note</span> <span class="op">===</span> <span class="kw">undefined</span>) <span class="cf">return</span> current<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> patch<span class="op">.</span><span class="at">note</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="fu">applyNote</span>(<span class="st">"駅集合"</span><span class="op">,</span> {}))<span class="op">;</span>              <span class="co">// 駅集合</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="fu">applyNote</span>(<span class="st">"駅集合"</span><span class="op">,</span> { note<span class="op">:</span> <span class="dt">null</span> }))<span class="op">;</span>  <span class="co">// null</span></span></code></pre></div>
+<p>第7部のPATCHで扱うように、どのキーが送られたかは意図の一部です。空文字列を削除と同じ扱いにするかはアプリが決めます。</p>
+<h2 id="判別できる状態を選ぶ">判別できる状態を選ぶ</h2>
+<p>読み込みの状態が「取得中」「成功」「失敗」のどれかなら、別々の真偽値を並べるより、共通の
+<code>state</code>
+を持つユニオン型で表せます。タイプミスや矛盾する状態を型で表しにくくするのが目的です。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> TripsState <span class="op">=</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { state<span class="op">:</span> <span class="st">"loading"</span> }</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { state<span class="op">:</span> <span class="st">"loaded"</span><span class="op">;</span> titles<span class="op">:</span> <span class="dt">string</span>[] }</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> { state<span class="op">:</span> <span class="st">"failed"</span><span class="op">;</span> message<span class="op">:</span> <span class="dt">string</span> }<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">describe</span>(view<span class="op">:</span> TripsState) {</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">switch</span> (view<span class="op">.</span><span class="at">state</span>) {</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="st">"loading"</span><span class="op">:</span> <span class="cf">return</span> <span class="st">"取得中"</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="st">"loaded"</span><span class="op">:</span> <span class="cf">return</span> view<span class="op">.</span><span class="at">titles</span><span class="op">.</span><span class="at">length</span> <span class="op">+</span> <span class="st">"件"</span><span class="op">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> <span class="st">"failed"</span><span class="op">:</span> <span class="cf">return</span> view<span class="op">.</span><span class="at">message</span><span class="op">;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p class="exercise"><strong>確認問題</strong>　取得成功で旅行が0件の場合と、取得に失敗した場合の値をそれぞれ書いてください。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>成功は <code>{ state: "loaded", titles: [] }</code>、失敗はたとえば
+<code>{ state: "failed", message: "通信に失敗しました" }</code>
+です。どちらも表示する旅行がない場合がありますが、次の行動（作成する・再試行する）が違うため状態を区別します。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　<code>role: "admin"</code> を持つ値を
+<code>Trip</code> として扱うと、どうなりますか。</p>
+<details>
+<summary>
+解答
+</summary>
+<p>型エラーになります。<code>Role</code>
+に定義した三つの値だけが使えます。ロールを追加するときは、型とあわせてサーバー側の権限ルールも設計します。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="ts-basic.html"><span>前へ</span>2-1　型注釈・推論・型エラー</a><a href="ts-generics.html"><span>次へ</span>2-3　ジェネリクスと型の再利用</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#省略null読み取りの形を決める">省略・null・読み取りの形を決める</a></li>
+<li><a href="#判別できる状態を選ぶ">判別できる状態を選ぶ</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>

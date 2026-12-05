@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="複数ページに共通する枠と、IDによって変わるURLを作る。">
+<title>5-2　レイアウトと動的ルート | Web開発入門</title>
+<link rel="stylesheet" href="../assets/handbook.css">
+<script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/handbook.js"></script>
+</head>
+<body id="page-top">
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="../index.html"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Web開発入門</a>
+    <nav aria-label="主要なページ">
+      <a href="../index.html#all-lessons">目次</a>
+      <a href="../practice.html">総合演習</a>
+      <button class="search-button" type="button" data-open-search hidden>教材内検索</button>
+    </nav>
+  </div>
+</header>
+<div class="site-layout lesson"><nav class="curriculum" aria-label="教材の目次">
+<h2>教材の目次</h2>
+<a href="../index.html">全体の目次</a>
+<a href="../getting-started.html">はじめに</a>
+<details class="part"><summary><span class="part-number">1</span>JavaScript</summary>
+<a href="../javascript/index.html">この部の目次</a>
+<a href="../javascript/js-values.html">1-1 値・変数・条件・関数</a>
+<a href="../javascript/js-data.html">1-2 配列・オブジェクト・データの変換</a>
+<a href="../javascript/js-dom.html">1-3 HTML・DOM・イベント</a>
+<a href="../javascript/js-async.html">1-4 Promise・async/await・例外</a>
+</details>
+<details class="part"><summary><span class="part-number">2</span>TypeScript</summary>
+<a href="../typescript/index.html">この部の目次</a>
+<a href="../typescript/ts-basic.html">2-1 型注釈・推論・型エラー</a>
+<a href="../typescript/ts-models.html">2-2 オブジェクト型・ユニオン型・絞り込み</a>
+<a href="../typescript/ts-generics.html">2-3 ジェネリクスと型の再利用</a>
+<a href="../typescript/ts-validation.html">2-4 unknownと実行時の入力検証</a>
+</details>
+<details class="part"><summary><span class="part-number">3</span>HTTPとFetch</summary>
+<a href="../http/index.html">この部の目次</a>
+<a href="../http/http-message.html">3-1 URLとリクエスト・レスポンス</a>
+<a href="../http/http-status.html">3-2 HTTPメソッドとステータス</a>
+<a href="../http/http-fetch.html">3-3 fetchで送信し、応答を分けて扱う</a>
+<a href="../http/http-debug.html">3-4 Networkで調べる・同一オリジンとCORS</a>
+</details>
+<details class="part"><summary><span class="part-number">4</span>React</summary>
+<a href="../react/index.html">この部の目次</a>
+<a href="../react/react-components.html">4-1 コンポーネント・JSX・props</a>
+<a href="../react/react-state.html">4-2 state・イベント・変更後の表示</a>
+<a href="../react/react-form.html">4-3 フォーム・入力・派生する表示</a>
+<a href="../react/react-effect.html">4-4 useEffectと非同期表示</a>
+</details>
+<details class="part" open><summary><span class="part-number">5</span>Next.js</summary>
+<a href="index.html">この部の目次</a>
+<a href="next-routing.html">5-1 起動・ファイル配置・画面遷移</a>
+<a href="#page-top" aria-current="page">5-2 レイアウトと動的ルート</a>
+<a href="next-boundary.html">5-3 Server ComponentとClient Component</a>
+<a href="next-handler.html">5-4 Route Handler・環境変数・ビルド</a>
+</details>
+<details class="part"><summary><span class="part-number">6</span>PostgreSQLとSQL</summary>
+<a href="../sql/index.html">この部の目次</a>
+<a href="../sql/sql-model.html">6-1 テーブル・主キー・外部キー・制約</a>
+<a href="../sql/sql-crud.html">6-2 INSERT・SELECT・UPDATE・DELETE</a>
+<a href="../sql/sql-join.html">6-3 JOIN・集計・NULL</a>
+<a href="../sql/sql-transactions.html">6-4 トランザクション・インデックス</a>
+</details>
+<details class="part"><summary><span class="part-number">7</span>バックエンド</summary>
+<a href="../backend/index.html">この部の目次</a>
+<a href="../backend/api-contract.html">7-1 APIの契約を決める</a>
+<a href="../backend/api-validation.html">7-2 リクエストを検証する</a>
+<a href="../backend/api-database.html">7-3 接続プールとパラメータ化したSQL</a>
+<a href="../backend/api-testing.html">7-4 成功・失敗・永続化を調べる</a>
+</details>
+<details class="part"><summary><span class="part-number">8</span>認証とセッション</summary>
+<a href="../authentication/index.html">この部の目次</a>
+<a href="../authentication/auth-password.html">8-1 登録とパスワードの保存</a>
+<a href="../authentication/auth-login.html">8-2 ログイン・トークン・Cookie</a>
+<a href="../authentication/auth-lifecycle.html">8-3 現在の利用者・期限・ログアウト</a>
+<a href="../authentication/auth-cookie.html">8-4 Cookieの属性と変更リクエストの保護</a>
+</details>
+<details class="part"><summary><span class="part-number">9</span>認可とロール</summary>
+<a href="../authorization/index.html">この部の目次</a>
+<a href="../authorization/access-policy.html">9-1 対象・操作・利用者から権限を決める</a>
+<a href="../authorization/access-ownership.html">9-2 所有者によるアクセス制御</a>
+<a href="../authorization/access-rbac.html">9-3 旅行ごとのRBACと中間テーブル</a>
+<a href="../authorization/access-testing.html">9-4 認可を複数利用者で検証する</a>
+</details>
+<a href="../practice.html">総合演習</a>
+<a href="../source-code.html">実習アプリのコード</a></nav><main id="content"><nav aria-label="パンくず" class="crumbs"><a href="../index.html">目次</a><span aria-hidden="true">/</span><a href="index.html">Next.js</a><span aria-hidden="true">/</span><span aria-current="page">5-2　レイアウトと動的ルート</span></nav><h1>5-2　レイアウトと動的ルート</h1><details class="inline-outline"><summary>このページの目次</summary><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#レイアウトはどこまで共有するかで決める">レイアウトは、どこまで共有するかで決める</a></li>
+<li><a href="#urlのidとdbのidは別の型から始まる">URLのIDとDBのIDは別の型から始まる</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></details><article class="article"><aside class="objective">
+<p class="goal"><strong>到達目標</strong>　複数ページに共通する枠と、IDによって変わるURLを作る。</p>
+</aside>
+<h2 id="基本の考え方と実行例">基本の考え方と実行例</h2>
+<p><code>app/layout.tsx</code>
+は全体のHTMLや共通スタイルを定義します。入れ子のフォルダーにも
+<code>layout.tsx</code> を置けます。そこで受け取る <code>children</code>
+は下の階層で選ばれたページです。<strong>動的ルート</strong>は
+<code>[id]</code> のようなフォルダー名で作り、URLで受け取った部分を
+<code>params</code> から取得します。この教材のNext.jsでは
+<code>params</code> を <code>await</code> して使います。</p>
+<pre class="tsx"><code>// app/learn/trips/[id]/page.tsx
+import { notFound } from "next/navigation";
+
+const names: Record&lt;string, string&gt; = { "1": "京都旅行", "2": "金沢旅行" };
+
+export default async function Page({ params }: { params: Promise&lt;{ id: string }&gt; }) {
+  const { id } = await params;
+  const name = Object.hasOwn(names, id) ? names[id] : undefined;
+  if (!name) notFound();
+
+  return &lt;h1&gt;{name}&lt;/h1&gt;;
+}</code></pre>
+<p><code>/learn/trips/1</code> で京都旅行、<code>/learn/trips/2</code>
+で金沢旅行、<code>/learn/trips/99</code>
+で見つからない画面になります。<code>notFound()</code>
+はNext.jsの404表示に処理を渡します。</p>
+<h2 id="レイアウトはどこまで共有するかで決める">レイアウトは、どこまで共有するかで決める</h2>
+<p>全体のレイアウトにはHTMLの言語や共通スタイルを置き、学習ページだけのナビゲーションは下の階層へ置けます。以下を
+<code>app/learn/layout.tsx</code> に保存すると、<code>/learn</code>
+とその下のページでリンクを共有できます。</p>
+<pre class="tsx"><code>import Link from "next/link";
+import type { ReactNode } from "react";
+
+export default function LearnLayout({ children }: { children: ReactNode }) {
+  return (
+    &lt;div&gt;
+      &lt;nav aria-label="学習ページ"&gt;
+        &lt;Link href="/learn"&gt;練習トップ&lt;/Link&gt;
+      &lt;/nav&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}</code></pre>
+<p><code>children</code>
+は、そのURLに対して下の階層で描画する内容です。<code>layout.tsx</code>
+は共通枠なので、この例のように独自の <code>html</code> と
+<code>body</code>
+は入れません。ルートのレイアウトに全体の枠を置きます。</p>
+<h2 id="urlのidとdbのidは別の型から始まる">URLのIDとDBのIDは別の型から始まる</h2>
+<p>ブラウザの <code>/learn/trips/42</code> の <code>42</code>
+はパスの文字列です。DBが整数IDを使う場合は <code>"42"</code>
+から整数に変換し、範囲を確認してから問い合わせます。存在が確認できなければ画面の
+<code>notFound()</code>、JSON APIなら明示的な <code>404</code>
+の応答を選べます。どちらの場合もURLで指定できることと、その旅行の閲覧権限は別です。</p>
+<p class="exercise"><strong>確認問題</strong>　<code>/learn/trips/42?view=compact</code>
+では <code>params</code> がどの部分を表しますか。</p>
+<details>
+<summary>
+解説を見る
+</summary>
+<p>動的ルートで指定した部分、ここでは <code>id: "42"</code>
+を表します。<code>view=compact</code> はクエリーであり、ページの
+<code>searchParams</code> などで扱う部分です。</p>
+</details>
+<h2 id="章末練習">章末練習</h2>
+<p class="exercise"><strong>練習</strong>　<code>[id]</code> のフォルダー名を
+<code>[tripId]</code> に変えた場合、関数内のどこを変更しますか。</p>
+<details>
+<summary>
+解答
+</summary>
+<p><code>params</code> の型と取り出すプロパティを <code>tripId</code>
+に揃えます。URLに値が入る仕組みは引き続き同じです。</p>
+</details>
+</article><nav class="pager" aria-label="前の章と次の章"><a href="next-routing.html"><span>前へ</span>5-1　起動・ファイル配置・画面遷移</a><a href="next-boundary.html"><span>次へ</span>5-3　Server ComponentとClient Component</a></nav></main><nav class="page-outline" aria-label="このページの目次"><h2>このページ</h2><ul><li><a href="#基本の考え方と実行例">基本の考え方と実行例</a></li>
+<li><a href="#レイアウトはどこまで共有するかで決める">レイアウトは、どこまで共有するかで決める</a></li>
+<li><a href="#urlのidとdbのidは別の型から始まる">URLのIDとDBのIDは別の型から始まる</a></li>
+<li><a href="#章末練習">章末練習</a></li></ul></nav></div>
+<footer class="footer">
+  <a href="../index.html">Web開発入門</a><a href="#page-top">ページの先頭へ</a>
+</footer>
+<dialog class="search-panel" aria-labelledby="search-title" data-search>
+  <div class="search-header"><h2 id="search-title">教材内検索</h2><button type="button" data-close-search>閉じる</button></div>
+  <label for="course-query">章名・用語</label>
+  <input id="course-query" type="search" placeholder="例：セッション、SQL" autocomplete="off">
+  <p class="search-status" data-search-status role="status"></p>
+  <ul data-search-results></ul>
+</dialog>
+</body>
+</html>
